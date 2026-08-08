@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} · Desktop Studio{% endblock %}
+{% block description %}{{ module.summary }}{% endblock %}
+{% block content %}
+<article class="genesys-module-page studio-module-page" data-course-scope="studio">
+  <nav class="breadcrumb" aria-label="Navegação estrutural"><a href="{{ url_for('home') }}">Desktop Studio</a><span>/</span><span>Módulo {{ module.number }}</span></nav>
+  <header class="module-hero"><div class="module-index">{{ module.number }}</div><div><p class="eyebrow">{{ module.level }} · {{ module.duration }}</p><h1>{{ module.title }}</h1><p>{{ module.summary }}</p></div></header>
+  <div class="module-source-line"><span>Fontes oficiais NICE</span>{% for label, url in module.sources %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}<span aria-hidden="true">↗</span></a>{% endfor %}</div>
+
+  <section class="learning-objectives" aria-labelledby="objectives-title">
+    <div><span>Ao concluir este módulo</span><h2 id="objectives-title">Você será capaz de:</h2></div>
+    <ul>{% for objective in module.objectives %}<li><span aria-hidden="true">✓</span>{{ objective }}</li>{% endfor %}</ul>
+  </section>
+
+  <details class="mobile-page-toc">
+    <summary>Neste módulo <span>{{ module.sections|length }} seções</span></summary>
+    <nav aria-label="Sumário do módulo">{% for section in module.sections %}<a href="#secao-{{ loop.index }}"><i>{{ '%02d'|format(loop.index) }}</i>{{ section.title }}</a>{% endfor %}</nav>
+  </details>
+
+  <div class="module-content">
+    <div class="module-sections">
+      {% for section in module.sections %}
+      {% set section_number = loop.index %}
+      <section id="secao-{{ loop.index }}">
+        <span class="section-index">{{ '%02d'|format(loop.index) }}</span><h2>{{ section.title }}</h2><p>{{ section.body }}</p>
+        {% if section.terms %}
+        <dl class="term-guide">
+          {% for term, meaning, explanation in section.terms %}
+          <div><dt>{{ term }}<small>{{ meaning }}</small></dt><dd>{{ explanation }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+        {% if section.bullets %}<ul>{% for bullet in section.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
+        {% if section.steps %}<ol>{% for step in section.steps %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}</ol>{% endif %}
+        {% if section.examples %}
+        <div class="studio-code-examples">
+          {% for example in section.examples %}
+          {% set example_id = 'studio-code-' ~ module.number ~ '-' ~ section_number ~ '-' ~ loop.index %}
+          <article class="studio-code-example">
+            <header>
+              <div><span>{{ example.context }}</span><h3>{{ example.title }}</h3></div>
+              <button class="copy-button" type="button" data-copy="{{ example_id }}" aria-label="Copiar código do exemplo {{ example.title }}" title="Copiar código">Copiar</button>
+            </header>
+            <p>{{ example.intro }}</p>
+            <pre id="{{ example_id }}"><code>{{ example.code }}</code></pre>
+            {% if example.explanation %}
+            <dl class="code-walkthrough">
+              {% for code, explanation in example.explanation %}
+              <div><dt><code>{{ code }}</code></dt><dd>{{ explanation }}</dd></div>
+              {% endfor %}
+            </dl>
+            {% endif %}
+            {% if example.result %}<div class="code-result"><strong>Resultado esperado</strong><p>{{ example.result }}</p></div>{% endif %}
+            {% if example.tip %}<div class="code-tip"><strong>Regra prática</strong><p>{{ example.tip }}</p></div>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if section.figure %}
+        <figure class="module-figure">
+          <a href="{{ url_for('static', filename='images/' + section.figure.image) }}" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho completo: {{ section.figure.title }}">
+            <img src="{{ url_for('static', filename='images/' + section.figure.image) }}" alt="{{ section.figure.alt }}" loading="lazy">
+          </a>
+          <figcaption><strong>{{ section.figure.title }}</strong><span>{{ section.figure.caption }}</span><a href="{{ section.figure.source }}" target="_blank" rel="noopener">Fonte oficial NICE <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        {% endif %}
+        {% if section.note %}<aside class="module-note"><strong>Conceito-chave</strong><p>{{ section.note }}</p></aside>{% endif %}
+        {% if section.warning %}<aside class="module-warning"><strong>Atenção</strong><p>{{ section.warning }}</p></aside>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+    <aside class="module-toc" aria-label="Sumário do módulo"><span>Neste módulo</span>{% for section in module.sections %}<a href="#secao-{{ loop.index }}"><i>{{ '%02d'|format(loop.index) }}</i>{{ section.title }}</a>{% endfor %}</aside>
+  </div>
+
+  <section class="module-completion">
+    <div><p class="eyebrow">Fim do módulo {{ module.number }}</p><h2>Conceitos principais concluídos.</h2><p>Use os links oficiais no topo quando precisar confirmar propriedades, branches e limitações da versão usada pela sua operação.</p></div>
+    <button class="completion-button" type="button" data-complete-module="{{ module.id }}" aria-pressed="false"><span aria-hidden="true">✓</span><span>Marcar como concluído</span></button>
+  </section>
+
+  <nav class="module-pagination" aria-label="Navegação entre módulos">
+    {% if previous_module %}<a href="{{ url_for('studio_module', module_id=previous_module.id) }}"><span>← Anterior</span><strong>{{ previous_module.title }}</strong></a>{% else %}<a href="{{ url_for('home') }}"><span>← Voltar</span><strong>Visão geral</strong></a>{% endif %}
+    {% if next_module %}<a class="next" href="{{ url_for('studio_module', module_id=next_module.id) }}"><span>Próximo →</span><strong>{{ next_module.title }}</strong></a>{% else %}<a class="next" href="{{ url_for('home') }}#referencia"><span>Concluir →</span><strong>Referência de comandos</strong></a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

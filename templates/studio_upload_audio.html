@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}Upload de Áudios no NICE CXone{% endblock %}
+{% block description %}Tutorial para preparar, organizar e carregar arquivos de áudio usados por actions MENU e PLAY no NICE CXone Desktop Studio.{% endblock %}
+{% block content %}
+<article class="audio-upload-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural">
+    <a href="{{ url_for('home') }}">NICE Desktop Studio</a><span>/</span><span>Upload de Áudios</span>
+  </nav>
+
+  <header class="audio-upload-hero">
+    <div>
+      <p class="eyebrow">Prompts da URA</p>
+      <h1>Upload de Áudios</h1>
+      <p>Veja onde os áudios da URA ficam armazenados, como preparar o arquivo no formato correto e como carregá-lo no NICE CXone para uso em actions como <strong>MENU</strong> e <strong>PLAY</strong>.</p>
+    </div>
+    <div class="audio-wave" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </header>
+
+  <nav class="page-jump-nav" aria-label="Nesta página">
+    <span>Nesta página</span>
+    <a href="#audio-storage">Onde fica</a>
+    <a href="#audio-format">Formato WAV</a>
+    <a href="#audio-upload-steps">Como carregar</a>
+    <a href="#after-upload">Depois do upload</a>
+    <a href="#audio-checklist">Checklist</a>
+  </nav>
+
+  <section class="report-501-section" aria-labelledby="audio-storage">
+    <div class="report-501-section-heading">
+      <span>01</span>
+      <div>
+        <p class="eyebrow">Onde os arquivos ficam</p>
+        <h2 id="audio-storage">A biblioteca de arquivos da BU</h2>
+      </div>
+    </div>
+    <div class="audio-intro-grid">
+      <div class="report-501-copy">
+        <p>Os prompts usados pela URA ficam no armazenamento de arquivos do ambiente NICE CXone. Esse espaço pertence à <strong>BU</strong> — a unidade de negócio — e pode conter pastas de áudios, scripts, relatórios e outros arquivos utilizados pela operação.</p>
+        <p>No Desktop Studio, abra a aba <strong>Files</strong>, na parte inferior da tela. Ela permite visualizar as pastas e os arquivos disponíveis na BU em que você está conectado.</p>
+        <aside class="audio-inline-note">
+          <strong>Não encontrou a pasta?</strong>
+          <p>Confira se o Studio está conectado à BU correta e se seu usuário possui permissão para visualizar o File Browser.</p>
+        </aside>
+      </div>
+      <figure class="audio-tutorial-figure wide">
+        <a href="{{ url_for('static', filename='images/upload-audio-studio-files.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura da aba Files em tamanho original">
+          <img src="{{ url_for('static', filename='images/upload-audio-studio-files.png') }}" alt="File Browser do Desktop Studio com a aba Files destacada na parte inferior" width="1426" height="375">
+        </a>
+        <figcaption><span>Desktop Studio</span> A aba Files mostra as pastas disponíveis na BU.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="report-501-section" aria-labelledby="audio-format">
+    <div class="report-501-section-heading">
+      <span>02</span>
+      <div>
+        <p class="eyebrow">Antes do upload</p>
+        <h2 id="audio-format">Prepare o WAV no formato correto</h2>
+      </div>
+    </div>
+    <div class="audio-format-layout">
+      <div class="audio-format-intro">
+        <p>Não basta trocar a extensão do arquivo para <code>.wav</code>. O áudio deve ser exportado com as propriedades esperadas pela telefonia do CXone.</p>
+        <p>Se alguma configuração estiver diferente, o prompt pode não tocar, apresentar ruído ou ficar com velocidade e qualidade incorretas.</p>
+      </div>
+      <div class="audio-spec-grid" aria-label="Especificações obrigatórias do arquivo de áudio">
+        <article><strong>WAV</strong><span>Não compactado</span></article>
+        <article><strong>64 kbps</strong><span>Taxa de bits</span></article>
+        <article><strong>8 bits</strong><span>Tamanho da amostra</span></article>
+        <article><strong>1 canal</strong><span>Mono</span></article>
+        <article><strong>8 kHz</strong><span>Taxa de amostragem</span></article>
+        <article><strong>CCITT μ-Law</strong><span>Formato de codificação</span></article>
+      </div>
+    </div>
+    <aside class="audio-format-warning">
+      <span aria-hidden="true">!</span>
+      <div><strong>Valide antes de publicar</strong><p>Ouça o arquivo convertido e faça uma chamada de teste. Um áudio pode abrir normalmente no computador e ainda estar fora do padrão exigido pelo Studio.</p></div>
+    </aside>
+  </section>
+
+  <section class="report-501-section" aria-labelledby="audio-upload-steps">
+    <div class="report-501-section-heading">
+      <span>03</span>
+      <div>
+        <p class="eyebrow">Pelo portal NICE CXone</p>
+        <h2 id="audio-upload-steps">Como carregar o áudio</h2>
+      </div>
+    </div>
+
+    <ol class="audio-upload-steps">
+      <li>
+        <div class="audio-step-copy">
+          <span>Passo 01</span>
+          <h3>Abra o aplicativo ACD</h3>
+          <p>No canto superior esquerdo do NICE CXone, clique no seletor de aplicativos. Localize a seção <strong>Roteamento Omnichannel</strong> e selecione <strong>ACD</strong>.</p>
+        </div>
+        <figure class="audio-tutorial-figure portrait">
+          <a href="{{ url_for('static', filename='images/upload-audio-app-selector.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura do seletor de aplicativos em tamanho original">
+            <img src="{{ url_for('static', filename='images/upload-audio-app-selector.png') }}" alt="Seletor de aplicativos do NICE CXone com ACD destacado" width="395" height="1024" loading="lazy">
+          </a>
+          <figcaption><span>Aplicativos</span> Roteamento Omnichannel → ACD</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="audio-step-copy">
+          <span>Passo 02</span>
+          <h3>Entre em Procurar arquivos ACD</h3>
+          <p>No menu lateral do ACD, encontre a seção <strong>Suporte</strong> e clique em <strong>Procurar arquivos ACD</strong>. Essa tela apresenta a mesma estrutura de arquivos acessada pelo Desktop Studio.</p>
+        </div>
+        <figure class="audio-tutorial-figure portrait">
+          <a href="{{ url_for('static', filename='images/upload-audio-browse-acd.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura do menu ACD em tamanho original">
+            <img src="{{ url_for('static', filename='images/upload-audio-browse-acd.png') }}" alt="Menu lateral do ACD com Procurar arquivos ACD destacado na seção Suporte" width="309" height="1024" loading="lazy">
+          </a>
+          <figcaption><span>ACD</span> Suporte → Procurar arquivos ACD</figcaption>
+        </figure>
+      </li>
+      <li class="audio-step-wide">
+        <div class="audio-step-copy">
+          <span>Passo 03</span>
+          <h3>Escolha a pasta e clique em Carregar</h3>
+          <p>Navegue pela árvore de pastas à esquerda e abra o destino desejado. Clique em <strong>Carregar</strong>, escolha o arquivo WAV e conclua o envio.</p>
+          <p>Para criar uma pasta durante esse processo, informe o nome da nova pasta na janela de upload. A pasta é criada junto com o primeiro arquivo; não é possível criar uma pasta vazia por esse fluxo.</p>
+        </div>
+        <figure class="audio-tutorial-figure landscape">
+          <a href="{{ url_for('static', filename='images/upload-audio-files-page.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura da tela de arquivos ACD em tamanho original">
+            <img src="{{ url_for('static', filename='images/upload-audio-files-page.png') }}" alt="Tela Procurar arquivos ACD mostrando as pastas, os arquivos WAV e o botão Carregar destacado" width="1208" height="873" loading="lazy">
+          </a>
+          <figcaption><span>Arquivos ACD</span> Selecione a pasta de destino e use o botão Carregar.</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <div class="audio-upload-methods">
+      <article>
+        <span>Portal CXone</span>
+        <h3>Um arquivo por vez</h3>
+        <p>Em Procurar arquivos ACD, cada operação de upload envia um arquivo.</p>
+      </article>
+      <article>
+        <span>Desktop Studio</span>
+        <h3>Vários arquivos</h3>
+        <p>Na aba Files, use Upload File(s) ou arraste arquivos do computador para carregar mais de um.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="audio-after-upload" aria-labelledby="after-upload">
+    <div>
+      <p class="eyebrow">Depois do carregamento</p>
+      <h2 id="after-upload">Confirme antes de usar na URA</h2>
+    </div>
+    <ol>
+      <li><span>01</span><p>Atualize a aba <strong>Files</strong> e confirme se o nome e a data de modificação aparecem.</p></li>
+      <li>
+        <span>02</span>
+        <div>
+          <p>Defina em uma variável o caminho da pasta em que os áudios foram armazenados:</p>
+          <code>ASSIGN audiosPath = "~\Prompts\DEV\Audios_Ura\"</code>
+        </div>
+      </li>
+      <li>
+        <span>03</span>
+        <div>
+          <p>No campo <strong>Sequence</strong> da action MENU ou PLAY, informe a variável seguida pelo nome completo do arquivo:</p>
+          <code>"{audiosPath}nomeAudio.wav"</code>
+        </div>
+      </li>
+      <li><span>04</span><p>Salve o script e execute uma chamada de teste para validar volume, clareza e reprodução completa.</p></li>
+    </ol>
+  </section>
+
+  <section class="report-501-checklist audio-checklist" aria-labelledby="audio-checklist">
+    <div>
+      <p class="eyebrow">Se o prompt não tocar</p>
+      <h2 id="audio-checklist">Checklist rápido</h2>
+    </div>
+    <ul>
+      <li><span>01</span>O arquivo está em WAV não compactado?</li>
+      <li><span>02</span>Está em 8 bits, mono, 8 kHz e CCITT μ-Law?</li>
+      <li><span>03</span>O nome e o caminho usados no script estão corretos?</li>
+      <li><span>04</span>O arquivo foi enviado para a BU correta?</li>
+      <li><span>05</span>A aba Files foi atualizada depois do upload?</li>
+    </ul>
+  </section>
+
+  <footer class="report-501-source">
+    <span>Referências técnicas</span>
+    <p>
+      <a href="https://help.nice-incontact.com/content/Studio/fundamentals/manageprompts.htm" target="_blank" rel="noopener">Gerenciar prompts no Desktop Studio <span aria-hidden="true">↗</span></a>
+      ·
+      <a href="https://help.nice-incontact.com/content/acd/browseacdfiles/browseacdfiles.htm" target="_blank" rel="noopener">Procurar arquivos ACD <span aria-hidden="true">↗</span></a>
+    </p>
+  </footer>
+</article>
+{% endblock %}

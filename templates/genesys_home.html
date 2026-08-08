@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Genesys Composer 8.1.5{% endblock %}
+{% block description %}Guia de aprendizagem do Genesys Composer 8.1.5 para voz, roteamento, integrações, depuração e publicação.{% endblock %}
+{% block content %}
+<header class="genesys-hero">
+  <div class="version-line"><span>GENESYS</span><i></i><span>COMPOSER 8.1.5</span></div>
+  <h1>Genesys Composer</h1>
+  <p class="hero-lead">Aprenda a construir aplicações de voz e estratégias de roteamento, do workspace ao runtime.</p>
+  <div class="hero-footer">
+    <div class="hero-actions"><a class="primary-button" href="{{ url_for('genesys_module', module_id='fundamentos') }}">Começar pelos fundamentos</a><a class="text-link" href="{{ url_for('genesys_comparison') }}">Comparar com o Studio ⇄</a><a class="text-link" href="#trilha">Ver trilha completa ↓</a></div>
+    <div class="source-proof"><strong>1.533</strong><span>páginas consideradas<br>em 3 documentos</span><small>Conteúdo principal condensado para estudo</small></div>
+  </div>
+</header>
+
+<section class="orientation-hub" aria-labelledby="genesys-orientation-title">
+  <header class="orientation-heading">
+    <div><p class="eyebrow">Escolha seu caminho</p><h2 id="genesys-orientation-title">Entre pelo objetivo, não pelo volume.</h2></div>
+    <p>Use a formação completa, vá direto a um conceito ou traduza o que você já conhece no Studio.</p>
+  </header>
+  <div class="orientation-grid">
+    <a href="{{ url_for('genesys_module', module_id=modules[0].id) }}"><span>01 · Aprender</span><strong>Seguir a formação</strong><small>Arquitetura, Voice, Route, integrações, publicação e operação.</small><i aria-hidden="true">→</i></a>
+    <a href="{{ url_for('search') }}"><span>02 · Consultar</span><strong>Buscar na base</strong><small>Encontre módulos, blocks, siglas e responsabilidades da Palette.</small><i aria-hidden="true">→</i></a>
+    <a href="{{ url_for('genesys_comparison') }}"><span>03 · Traduzir</span><strong>Comparar com o Studio</strong><small>Reconheça equivalências diretas, aproximadas e conceituais.</small><i aria-hidden="true">→</i></a>
+  </div>
+  <aside class="continue-learning" data-continue-learning hidden>
+    <div><span>Continuar estudando</span><strong data-continue-title>Próximo módulo</strong><small data-continue-meta>Progresso salvo neste navegador</small></div>
+    <a class="secondary-button" data-continue-link href="{{ url_for('genesys_module', module_id=modules[0].id) }}">Continuar →</a>
+  </aside>
+</section>
+
+<figure class="composer-interface">
+  <img src="{{ url_for('static', filename='images/genesys-composer-interface.jpg') }}" alt="Interface do Genesys Composer mostrando Project Explorer, canvas de workflow, Palette e painel Properties" width="752" height="579">
+  <figcaption><span>Interface real do Composer</span><span>Project Explorer · Canvas · Palette · Properties</span></figcaption>
+</figure>
+
+<section class="architecture-band" aria-labelledby="arquitetura-title">
+  <header><p class="eyebrow">Mapa mental</p><h2 id="arquitetura-title">Callflow ou Workflow?</h2><p class="architecture-intro">Os dois são diagramas criados no Composer, mas resolvem partes diferentes do atendimento. Veja primeiro a função de cada um e depois os detalhes técnicos.</p></header>
+  <div class="architecture-paths">
+    <article>
+      <span>VOICE · VOZ</span>
+      <h3>Callflow <small>fluxo de chamada</small></h3>
+      <p class="architecture-definition"><strong>O que é?</strong> É o roteiro visual da conversa telefônica. Ele define o que o cliente ouve, quais dados informa e por qual caminho a chamada segue.</p>
+      <div class="architecture-example"><strong>Exemplo prático</strong><p>Atender a ligação → tocar uma saudação → pedir o CPF → oferecer um menu → transferir para o setor escolhido.</p></div>
+      <p class="studio-parallel"><strong>No Studio:</strong> corresponde ao fluxo de voz que combina ações como <b>Play</b>, <b>Menu</b> e <b>Reqagent</b>.</p>
+      <dl><div><dt>Principal pergunta</dt><dd>O que acontece durante a chamada?</dd></div><div><dt>Executado por</dt><dd>GVP · Genesys Voice Platform</dd></div><div><dt>Artefato principal</dt><dd>VXML · VoiceXML</dd></div></dl>
+    </article>
+    <div class="architecture-core"><span>VOCÊ DESENHA NO</span><strong>Composer</strong><small>Eclipse IDE</small></div>
+    <article>
+      <span>ROUTE · ROTEAMENTO</span>
+      <h3>Workflow <small>fluxo de trabalho</small></h3>
+      <p class="architecture-definition"><strong>O que é?</strong> É a estratégia que organiza e encaminha uma interação. Ele avalia dados, aplica regras e decide qual fila, agente, destino ou tratamento deve receber o contato.</p>
+      <div class="architecture-example"><strong>Exemplo prático</strong><p>Receber a interação → identificar cliente VIP → procurar um agente qualificado → aguardar disponibilidade → encaminhar ou aplicar outro tratamento.</p></div>
+      <p class="studio-parallel"><strong>No Studio:</strong> lembra a lógica de decisão e roteamento construída com ações como <b>If</b>, <b>Assign</b> e <b>Reqagent</b>, mas é executada pelo ambiente de orquestração Genesys.</p>
+      <dl><div><dt>Principal pergunta</dt><dd>Quem ou o que deve tratar a interação?</dd></div><div><dt>Executado por</dt><dd>ORS + serviços de roteamento</dd></div><div><dt>Artefato principal</dt><dd>SCXML · State Chart XML</dd></div></dl>
+    </article>
+  </div>
+  <div class="architecture-memory"><strong>Regra rápida</strong><p><b>Callflow conversa com o cliente.</b> <b>Workflow decide o tratamento da interação.</b> Em uma solução integrada, o callflow pode coletar informações e entregá-las ao processo de roteamento.</p></div>
+</section>
+
+<section class="study-guide" aria-labelledby="study-title">
+  <header class="genesys-section-heading"><div><p class="eyebrow">Como estudar</p><h2 id="study-title">Um ciclo simples para aprender.</h2></div><p>Use cada módulo como uma pequena aula e confirme os detalhes técnicos nos PDFs quando chegar à implementação.</p></header>
+  <ol class="study-steps">
+    <li><span>01</span><div><h3>Oriente-se</h3><p>Leia os objetivos do módulo antes do conteúdo. Eles dizem exatamente o que você deverá compreender ao final.</p></div></li>
+    <li><span>02</span><div><h3>Conecte</h3><p>Relacione cada conceito ao mapa Voice ou Route e identifique qual runtime executa aquela responsabilidade.</p></div></li>
+    <li><span>03</span><div><h3>Confirme</h3><p>Marque a aula como concluída e use as referências de páginas para consultar propriedades e exceções completas.</p></div></li>
+  </ol>
+</section>
+
+<section class="learning-path" id="trilha" data-course-scope="genesys">
+  <header class="genesys-section-heading"><div><p class="eyebrow">Trilha completa</p><h2>Aprenda em uma sequência que faz sentido.</h2></div><p>Primeiro você entende e prepara o ambiente. Depois constrói. Por fim, aprende a validar, publicar e manter o que criou.</p></header>
+  <div class="route-guide" aria-labelledby="route-guide-title">
+    <header><span>Antes de começar</span><h3 id="route-guide-title">Escolha o caminho de acordo com seu objetivo.</h3></header>
+    <div>
+      <article><span class="route-code">FORMAÇÃO COMPLETA</span><h4>Voice + Route</h4><p>Faça os módulos <strong>01 a 09</strong>. É o caminho indicado para compreender a plataforma como um todo e trabalhar com projetos integrados.</p></article>
+      <article><span class="route-code">FOCO EM URA</span><h4>Aplicações Voice</h4><p>Siga <strong>01 → 02 → 03 → 04 → 06 → 07 → 08 → 09</strong>. O módulo 04 é onde você aprende callflows e interação por voz.</p></article>
+      <article><span class="route-code">FOCO EM ROTEAMENTO</span><h4>Aplicações Route</h4><p>Siga <strong>01 → 02 → 03 → 05 → 06 → 07 → 08 → 09</strong>. O módulo 05 concentra IPDs, workflows e seleção de alvos.</p></article>
+    </div>
+  </div>
+  <div class="course-progress" data-course-progress aria-live="polite">
+    <div><span>Seu progresso</span><strong><b data-progress-count>0</b> de {{ modules|length }} módulos</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Progresso da trilha" aria-valuemin="0" aria-valuemax="{{ modules|length }}" aria-valuenow="0"><i data-progress-bar></i></div>
+  </div>
+  <div class="module-list">
+    {% for module in modules %}
+    {% if loop.index0 == 0 %}<header class="path-phase"><span>FASE 1 · BASE</span><div><h3>Entenda e prepare</h3><p>Conheça a arquitetura, organize o ambiente e crie seu primeiro projeto.</p></div><strong>01–03</strong></header>{% endif %}
+    {% if loop.index0 == 3 %}<header class="path-phase"><span>FASE 2 · CONSTRUÇÃO</span><div><h3>Escolha e construa</h3><p>Desenvolva a experiência de voz, o roteamento e as integrações necessárias.</p></div><strong>04–06</strong></header>{% endif %}
+    {% if loop.index0 == 6 %}<header class="path-phase"><span>FASE 3 · ENTREGA</span><div><h3>Teste, publique e mantenha</h3><p>Encontre problemas, entregue os artefatos e sustente a solução em operação.</p></div><strong>07–09</strong></header>{% endif %}
+    <a href="{{ url_for('genesys_module', module_id=module.id) }}" class="module-row" data-module-card="{{ module.id }}">
+      <span class="module-number">{{ module.number }}</span>
+      <div class="module-overview">
+        <span class="module-meta">{{ module.level }} · {{ module.duration }}</span>
+        <h3>{{ module.title }}</h3>
+        <p>{{ module.summary }}</p>
+        <div class="module-topics"><span>Nesta aula</span><p>{% for section in module.sections %}{{ section.title }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
+        <div class="module-outcome"><span>Ao concluir</span><p>{{ module.outcome }}</p></div>
+      </div>
+      <span class="module-state" aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="palette-reference" id="palette-actions" aria-labelledby="palette-actions-title">
+  <header class="genesys-section-heading">
+    <div><p class="eyebrow">Palette do Composer</p><h2 id="palette-actions-title">Actions do ambiente de voz.</h2></div>
+    <p>Referência organizada a partir da Palette compartilhada. Abra uma família para entender o papel de cada action, quando usar e os principais cuidados.</p>
+  </header>
+  <div class="palette-summary" aria-label="Resumo da paleta">
+    <span><strong>{{ palette_groups|length }}</strong> famílias</span>
+    <span><strong>{{ palette_item_count }}</strong> itens explicados</span>
+    <span><strong>Voice</strong> callflows e integrações</span>
+  </div>
+  <div class="palette-groups">
+    {% for group in palette_groups %}
+    {% set group_loop = loop %}
+    <details class="palette-group" {% if loop.first %}open{% endif %}>
+      <summary>
+        <span class="palette-group-index">{{ "%02d"|format(loop.index) }}</span>
+        <span class="palette-group-heading"><strong>{{ group.title }}</strong><small>{{ group.scope }}</small></span>
+        <span class="palette-count">{{ group["items"]|length }} {{ "item" if group["items"]|length == 1 else "itens" }}</span>
+        <span class="palette-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="palette-group-content">
+        <p class="palette-reference-note">{{ group.reference }}</p>
+        <div class="palette-action-grid palette-size-{{ group['items']|length }}">
+          {% for item in group["items"] %}
+          <article class="palette-action" id="palette-{{ group_loop.index }}-{{ loop.index }}">
+            <header><span>{{ item.kind }}</span><h3>{{ item.name }}</h3></header>
+            <p>{{ item.description }}</p>
+            <div><strong>Quando usar</strong><p>{{ item.usage }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  <aside class="palette-context-note">
+    <strong>Importante</strong>
+    <p>Nem todo item da Palette é uma action executável: <b>Output Link</b> e <b>Exception Link</b> são conectores. A disponibilidade e o comportamento de alguns blocos dependem do tipo de projeto, runtime, versão e componentes Genesys instalados.</p>
+  </aside>
+</section>
+
+<section class="block-atlas">
+  <header class="genesys-section-heading"><div><p class="eyebrow">Mapa de referência</p><h2>Famílias de blocos.</h2></div><p>A referência completa detalha propriedades e exceções; este mapa mostra onde cada responsabilidade vive.</p></header>
+  <div class="block-group-grid">{% for title, items in block_groups %}<article><h3>{{ title }}</h3><p>{{ items }}</p></article>{% endfor %}</div>
+</section>
+
+<section class="composer-glossary">
+  <header class="genesys-section-heading"><div><p class="eyebrow">Glossário essencial</p><h2>Seis termos para não se perder.</h2></div><p>Abra os termos sempre que uma sigla interromper sua leitura.</p></header>
+  <div class="glossary-grid">
+    <details><summary><strong>GVP</strong><span>Genesys Voice Platform</span></summary><p>Plataforma que executa aplicações de voz e interpreta os artefatos VXML.</p></details>
+    <details><summary><strong>ORS</strong><span>Orchestration Server</span></summary><p>Motor SCXML que mantém sessões e executa a lógica de orquestração.</p></details>
+    <details><summary><strong>URS</strong><span>Universal Routing Server</span></summary><p>Serviço responsável pela inteligência de seleção e distribuição das interações.</p></details>
+    <details><summary><strong>VXML</strong><span>VoiceXML</span></summary><p>Linguagem usada para descrever diálogos, prompts e entrada em aplicações de voz.</p></details>
+    <details><summary><strong>SCXML</strong><span>State Chart XML</span></summary><p>Linguagem de máquinas de estado usada nos workflows de roteamento executados pelo ORS.</p></details>
+    <details><summary><strong>IPD</strong><span>Interaction Process Diagram</span></summary><p>Diagrama de alto nível que conecta filas, recursos e workflows de um processo de interação.</p></details>
+  </div>
+</section>
+
+<section class="source-library" id="documentos">
+  <header class="genesys-section-heading"><div><p class="eyebrow">Biblioteca de origem</p><h2>Documentação consultada.</h2></div><p>Os PDFs continuam disponíveis para detalhes de propriedades, tabelas, compatibilidade e procedimentos específicos.</p></header>
+  <div class="document-list">{% for document in documents %}<a href="{{ url_for('genesys_document', filename=document.filename) }}" target="_blank" rel="noopener"><span class="pdf-mark">PDF</span><div><h3>{{ document.title }}</h3><p>{{ document.description }}</p></div><strong>{{ document.pages }} páginas</strong><span aria-hidden="true">↗</span></a>{% endfor %}</div>
+  <p class="source-disclaimer">A versão formal identificada nos manuais é 8.1.5. O nome “8.15” usado no tutorial breve refere-se a esse mesmo conjunto de estudo. Para suporte oficial e matrizes atualizadas, prevalece sempre o conteúdo online da Genesys.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}FlowBase: guias práticos de desenvolvimento para plataformas de atendimento.{% endblock %}">
+  <meta name="theme-color" content="#10191d">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Início{% endblock %} | FlowBase</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+{% set bookmarkable_endpoints = (
+  'documentacao', 'studio_module', 'genesys_module', 'studio_code_library',
+  'studio_report_501', 'studio_upload_audio', 'quiz', 'genesys_comparison'
+) %}
+<body class="{{ 'genesys-theme' if platform == 'genesys' else 'studio-theme' }}"
+      data-endpoint="{{ request.endpoint or '' }}"
+      data-platform="{{ 'Genesys Composer' if platform == 'genesys' else 'NICE Desktop Studio' }}">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <button class="icon-button menu-button" id="menuButton" type="button"
+            aria-label="Ocultar trilha" aria-controls="sidebar" aria-expanded="true"
+            title="Ocultar trilha">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="brand" href="{{ url_for('genesys_home') if platform == 'genesys' else url_for('home') }}" aria-label="Página inicial do FlowBase">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-name"><strong>FLOWBASE</strong><small>{{ 'GENESYS COMPOSER' if platform == 'genesys' else 'NICE DESKTOP STUDIO' }}</small></span>
+    </a>
+
+    <nav class="platform-switcher" aria-label="Alternar plataforma">
+      <a href="{{ url_for('home') }}" {% if platform != 'genesys' and request.endpoint != 'search' %}class="active" aria-current="page"{% endif %}>NICE Desktop Studio</a>
+      <a href="{{ url_for('genesys_home') }}" {% if platform == 'genesys' %}class="active" aria-current="page"{% endif %}>Genesys Composer</a>
+    </nav>
+
+    <form class="header-search" action="{{ url_for('search') }}" method="get" role="search">
+      <label class="sr-only" for="headerSearchInput">Buscar no FlowBase</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+      <input id="headerSearchInput" name="q" type="search" maxlength="120"
+             value="{{ query if request.endpoint == 'search' else '' }}"
+             placeholder="Buscar comandos, módulos e guias…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </form>
+
+    <a class="icon-button mobile-search-button" href="{{ url_for('search') }}" aria-label="Buscar no FlowBase" title="Buscar">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+    </a>
+    <button class="icon-button favorite-button" id="favoriteButton" type="button"
+            aria-label="Salvar esta página nos favoritos" aria-pressed="false"
+            title="Salvar nos favoritos" {% if request.endpoint not in bookmarkable_endpoints %}hidden{% endif %}>
+      <span aria-hidden="true">☆</span>
+    </button>
+    <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><i id="readingProgress"></i></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação da documentação">
+      <nav>
+        <a class="sidebar-search-link {% if request.endpoint == 'search' %}active{% endif %}" href="{{ url_for('search') }}">
+          <span class="nav-symbol" aria-hidden="true">⌕</span>
+          <span><strong>Buscar no FlowBase</strong><small>Comandos, aulas e guias</small></span>
+          <kbd>/</kbd>
+        </a>
+
+        {% if platform == 'genesys' %}
+        <a class="sidebar-home {% if request.endpoint == 'genesys_home' %}active{% endif %}" href="{{ url_for('genesys_home') }}">
+          <span class="nav-symbol" aria-hidden="true">⌂</span> Visão geral
+        </a>
+        <a class="sidebar-home comparison-nav {% if request.endpoint == 'genesys_comparison' %}active{% endif %}" href="{{ url_for('genesys_comparison') }}">
+          <span class="nav-symbol" aria-hidden="true">⇄</span> Studio × Composer
+        </a>
+        <section class="nav-section">
+          <h2>Trilha Composer 8.1.5</h2>
+          <ul>
+            {% for item in genesys_modules %}
+            <li><a href="{{ url_for('genesys_module', module_id=item.id) }}" {% if request.view_args and request.view_args.get('module_id') == item.id %}class="active" aria-current="page"{% endif %}><span class="nav-number">{{ item.number }}</span><span>{{ item.title }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section class="nav-section">
+          <h2>Referência</h2>
+          <ul>
+            <li><a href="{{ url_for('genesys_home') }}#palette-actions"><span class="nav-symbol" aria-hidden="true">▦</span><span>Palette de actions</span></a></li>
+            <li><a href="{{ url_for('genesys_home') }}#documentos"><span class="nav-symbol" aria-hidden="true">↓</span><span>Documentos originais</span></a></li>
+          </ul>
+        </section>
+        {% else %}
+        <a class="sidebar-home {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+          <span class="nav-symbol" aria-hidden="true">⌂</span> Visão geral
+        </a>
+        <section class="nav-section">
+          <h2>Ferramentas</h2>
+          <ul>
+            <li><a href="{{ url_for('studio_code_library') }}" {% if request.endpoint == 'studio_code_library' %}class="active" aria-current="page"{% endif %}><span class="nav-symbol" aria-hidden="true">&lt;/&gt;</span><span>Códigos prontos</span></a></li>
+          </ul>
+        </section>
+        <section class="nav-section nav-section-collapsible" data-collapsible-nav
+                 data-storage-key="flowbase-studio-trail-open">
+          <h2>
+            <button class="nav-section-toggle" type="button"
+                    aria-expanded="false" aria-controls="studioTrailNavigation">
+              <span>Trilha Desktop Studio</span>
+              <span class="nav-section-chevron" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <ul id="studioTrailNavigation" data-collapsible-content hidden>
+            {% for item in studio_modules %}
+            <li><a href="{{ url_for('studio_module', module_id=item.id) }}" {% if request.view_args and request.view_args.get('module_id') == item.id and request.endpoint == 'studio_module' %}class="active" aria-current="page"{% endif %}><span class="nav-number">{{ item.number }}</span><span>{{ item.title }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section class="nav-section nav-resource-section">
+          <h2>Recursos CXOne</h2>
+          <ul>
+            <li>
+              <a class="report-501-nav {% if request.endpoint == 'studio_report_501' %}active{% endif %}"
+                 href="{{ url_for('studio_report_501') }}"
+                 {% if request.endpoint == 'studio_report_501' %}aria-current="page"{% endif %}>
+                <span class="nav-symbol report-501-symbol">501</span><span>Relatório 501</span>
+              </a>
+            </li>
+            <li>
+              <a class="upload-audio-nav {% if request.endpoint == 'studio_upload_audio' %}active{% endif %}"
+                 href="{{ url_for('studio_upload_audio') }}"
+                 {% if request.endpoint == 'studio_upload_audio' %}aria-current="page"{% endif %}>
+                <span class="nav-symbol upload-audio-symbol" aria-hidden="true">♪</span><span>Upload de Áudios</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        {% for cat_name, items in categories.items() %}
+        {% if cat_name == 'Variáveis' %}
+        <section class="nav-section">
+          <h2>{{ cat_name }}</h2>
+          <ul>
+            {% for item in items %}
+            <li>
+              <a href="{{ url_for('documentacao', cmd_id=item.id) }}"
+                 {% if request.view_args and request.view_args.get('cmd_id') == item.id %}class="active" aria-current="page"{% endif %}>
+                {% if item.icon_is_asset %}
+                <img src="{{ url_for('static', filename='images/' + item.icon) }}" alt="" width="24" height="24">
+                {% else %}
+                <span class="nav-symbol" aria-hidden="true">{{ item.icon }}</span>
+                {% endif %}
+                <span>{{ item.name }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+        {% endfor %}
+        <section class="nav-section nav-section-collapsible nav-code-group"
+                 data-collapsible-nav data-open-when-active
+                 data-storage-key="flowbase-code-navigation-open">
+          <h2>
+            <button class="nav-section-toggle" type="button"
+                    aria-expanded="false" aria-controls="codeNavigation">
+              <span>Lógica e Ações</span>
+              <span class="nav-section-chevron" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="nav-code-content" id="codeNavigation" data-collapsible-content hidden>
+            {% for cat_name, items in categories.items() %}
+            {% if cat_name != 'Variáveis' %}
+            <section class="nav-code-subsection">
+              <h3>{{ cat_name }}</h3>
+              <ul>
+                {% for item in items %}
+                <li>
+                  <a href="{{ url_for('documentacao', cmd_id=item.id) }}"
+                     {% if request.view_args and request.view_args.get('cmd_id') == item.id %}class="active" aria-current="page"{% endif %}>
+                    {% if item.icon_is_asset %}
+                    <img src="{{ url_for('static', filename='images/' + item.icon) }}" alt="" width="24" height="24">
+                    {% else %}
+                    <span class="nav-symbol" aria-hidden="true">{{ item.icon }}</span>
+                    {% endif %}
+                    <span>{{ item.name }}</span>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+        <section class="nav-section">
+          <h2>Prática</h2>
+          <ul>
+            <li><a href="{{ url_for('quiz') }}" {% if request.endpoint == 'quiz' %}class="active" aria-current="page"{% endif %}><span class="nav-symbol" aria-hidden="true">?</span><span>Quiz do Snippet</span></a></li>
+            <li><a href="{{ url_for('home') }}#fontes"><span class="nav-symbol" aria-hidden="true">↗</span><span>Fontes oficiais</span></a></li>
+          </ul>
+        </section>
+        {% endif %}
+      </nav>
+      {% if platform == 'genesys' %}<footer>Base documental completa<br><span>3 PDFs · 1.533 páginas analisadas</span></footer>
+      {% else %}<footer>Desktop Studio<br><span>656 páginas oficiais revisadas e condensadas.</span></footer>{% endif %}
+    </aside>
+
+    <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="Fechar navegação" tabindex="-1"></button>
+    <main class="main-content" id="conteudo" tabindex="-1">
+      {% block content %}{% endblock %}
+      <footer class="content-footer">
+        <span><strong>FlowBase</strong> · conhecimento técnico aplicável</span>
+        <nav aria-label="Links do rodapé">
+          <a href="{{ url_for('search') }}">Buscar conteúdo</a>
+          <a href="{{ url_for('home') }}">NICE Studio</a>
+          <a href="{{ url_for('genesys_home') }}">Genesys Composer</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

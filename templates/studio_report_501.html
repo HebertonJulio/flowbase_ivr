@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}Relatório 501 e SaveToDB{% endblock %}
+{% block description %}Tutorial prático para publicar variáveis do NICE CXone Desktop Studio com SaveToDB(1) e exportá-las pelo relatório 501 Custom Data Report.{% endblock %}
+{% block content %}
+<article class="report-501-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural">
+    <a href="{{ url_for('home') }}">NICE Desktop Studio</a><span>/</span><span>Relatório 501</span>
+  </nav>
+
+  <header class="report-501-hero">
+    <div>
+      <p class="eyebrow">Dados publicados pelo Studio</p>
+      <h1>Relatório 501</h1>
+      <p>Aprenda a registrar informações de uma interação com <code>SaveToDB(1)</code> e a baixar esses dados no <strong>501 — Custom Data Report</strong> do NICE CXone.</p>
+    </div>
+    <aside class="report-501-summary" aria-label="Resumo do processo">
+      <span>Em uma frase</span>
+      <p>O script publica uma variável, a interação termina e o relatório 501 permite consultar o nome e o valor que foram salvos.</p>
+    </aside>
+  </header>
+
+  <nav class="page-jump-nav" aria-label="Nesta página">
+    <span>Nesta página</span>
+    <a href="#what-is-501">Conceito</a>
+    <a href="#how-savetodb-works">SaveToDB(1)</a>
+    <a href="#ivr-path-example">Exemplo de URA</a>
+    <a href="#download-report">Baixar relatório</a>
+    <a href="#report-checklist">Checklist</a>
+  </nav>
+
+  <section class="report-501-section report-501-concept" aria-labelledby="what-is-501">
+    <div class="report-501-section-heading">
+      <span>01</span>
+      <div>
+        <p class="eyebrow">Primeiro, o conceito</p>
+        <h2 id="what-is-501">O que é o relatório 501?</h2>
+      </div>
+    </div>
+    <div class="report-501-copy">
+      <p>O <strong>501 — Custom Data Report</strong> é um relatório de download do NICE CXone que reúne as variáveis publicadas por scripts personalizados. Em vez de mostrar apenas o fluxo desenhado no Studio, ele apresenta os dados que o script decidiu guardar para cada contato.</p>
+      <p>Na prática, cada registro permite relacionar o identificador do contato ao nome da variável e ao valor publicado. Isso é especialmente útil para auditoria, análise do comportamento da URA e investigação de uma chamada.</p>
+    </div>
+    <div class="report-501-fields" aria-label="Principais campos do relatório">
+      <article><span>Contact_ID</span><p>Identifica a interação à qual o dado pertence.</p></article>
+      <article><span>Data_Name</span><p>Mostra o nome da variável publicada pelo script.</p></article>
+      <article><span>Data_Value</span><p>Mostra o valor final salvo para essa variável.</p></article>
+    </div>
+    <div class="report-501-row-example">
+      <div class="report-501-row-heading">
+        <div>
+          <p class="eyebrow">Entendendo o retorno</p>
+          <h3>Como ler uma linha do arquivo exportado</h3>
+        </div>
+        <code>ContactID, NomeDaVariavel, ValorDaVariavel</code>
+      </div>
+      <div class="report-501-csv-row" aria-label="Exemplo de linha do relatório 501">
+        <article>
+          <span>Contact ID</span>
+          <strong>713050174625</strong>
+          <p>Identificador único daquela ligação ou interação.</p>
+        </article>
+        <article>
+          <span>Nome da variável</span>
+          <strong>lista_sp</strong>
+          <p>Variável que recebeu a propriedade <code>savetodb(1)</code>.</p>
+        </article>
+        <article>
+          <span>Valor da variável</span>
+          <strong>SP002|</strong>
+          <p>Valor final armazenado quando a interação terminou.</p>
+        </article>
+      </div>
+      <aside class="report-501-contact-note">
+        <span aria-hidden="true">ID</span>
+        <p><strong>Por que o Contact ID é importante?</strong> Ele permite localizar e correlacionar essa interação com informações disponíveis em outros recursos do CXone, como gravação, tempos da chamada e relatórios operacionais.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="report-501-section" aria-labelledby="how-savetodb-works">
+    <div class="report-501-section-heading">
+      <span>02</span>
+      <div>
+        <p class="eyebrow">Dentro do Snippet</p>
+        <h2 id="how-savetodb-works">Como funciona o SaveToDB(1)</h2>
+      </div>
+    </div>
+    <div class="report-501-two-columns">
+      <div class="report-501-copy">
+        <p><code>SaveToDB</code> é uma propriedade da variável no Studio. Ao passar <code>1</code>, você habilita a gravação do valor dessa variável no banco de dados da plataforma.</p>
+        <p>Este exemplo cria a variável <code>nome</code>, atribui o texto “Heberton” e marca essa variável para publicação:</p>
+      </div>
+      <div class="report-501-code-card">
+        <div><span>Exemplo básico</span><small>SNIPPET</small></div>
+        <pre><code>ASSIGN nome = "Heberton"
+nome.savetodb(1)</code></pre>
+        <p><strong>Resultado esperado:</strong> no relatório, <code>Data_Name</code> será <code>nome</code> e <code>Data_Value</code> será <code>Heberton</code>.</p>
+      </div>
+    </div>
+    <aside class="report-501-warning">
+      <strong>Importante: o valor é persistido ao final da interação</strong>
+      <p>Se o script alterar a variável várias vezes, o valor final é o que será salvo. Para preservar um valor de um momento específico, copie-o para outra variável e aplique <code>savetodb(1)</code> nessa nova variável.</p>
+    </aside>
+  </section>
+
+  <section class="report-501-section" aria-labelledby="ivr-path-example">
+    <div class="report-501-section-heading">
+      <span>03</span>
+      <div>
+        <p class="eyebrow">Uso frequente em URA</p>
+        <h2 id="ivr-path-example">Registrando o caminho percorrido pelo cliente</h2>
+      </div>
+    </div>
+    <div class="report-501-copy report-501-copy-wide">
+      <p>Um dos usos mais comuns é montar uma trilha de <strong>Script Points (SPs)</strong>. Cada vez que a chamada alcança um ponto relevante, o script acrescenta um identificador à mesma variável. Ao final, fica registrado o caminho completo daquela interação.</p>
+    </div>
+    <div class="report-501-flow" aria-label="Exemplo de caminho percorrido na URA">
+      <span>SP01<br><small>Menu principal</small></span>
+      <i aria-hidden="true">→</i>
+      <span>Opção 1<br><small>Atendimento</small></span>
+      <i aria-hidden="true">→</i>
+      <span>SP02<br><small>Fila escolhida</small></span>
+      <i aria-hidden="true">→</i>
+      <span>REQAGENT<br><small>Transferência</small></span>
+    </div>
+    <div class="report-501-code-card report-501-code-wide">
+      <div><span>Exemplo acumulando os pontos</span><small>SNIPPET</small></div>
+      <pre><code>ASSIGN caminho_ura = "SP01"
+caminho_ura.savetodb(1)
+
+// Depois que o cliente escolhe atendimento:
+ASSIGN caminho_ura = "{caminho_ura} > SP02_ATENDIMENTO"</code></pre>
+      <p>Quando a interação terminar, o valor publicado será <code>SP01 &gt; SP02_ATENDIMENTO</code>.</p>
+    </div>
+    <div class="report-501-use-cases">
+      <h3>Outras informações que podem ser úteis</h3>
+      <ul>
+        <li>data e horário de início da chamada;</li>
+        <li>nome ou versão da URA executada;</li>
+        <li>opção escolhida em cada menu;</li>
+        <li>fila ou destino selecionado;</li>
+        <li>tipo e origem da desconexão;</li>
+        <li>resultado de validações feitas no fluxo.</li>
+      </ul>
+    </div>
+    <aside class="report-501-warning compact">
+      <strong>Planeje o tamanho da trilha</strong>
+      <p>O campo <code>Data_Value</code> do relatório aceita até 400 caracteres. Use identificadores curtos e consistentes para não perder o final de um caminho muito longo.</p>
+    </aside>
+  </section>
+
+  <section class="report-501-section" aria-labelledby="download-report">
+    <div class="report-501-section-heading">
+      <span>04</span>
+      <div>
+        <p class="eyebrow">Passo a passo no CXone</p>
+        <h2 id="download-report">Como baixar o relatório 501</h2>
+      </div>
+    </div>
+
+    <aside class="report-501-tenant-note">
+      <span aria-hidden="true">!</span>
+      <p><strong>Entre na BU correta.</strong> Os dados ficam associados à unidade de negócio em que o script executou. Use um login com acesso à mesma BU e com permissão para download de dados.</p>
+    </aside>
+
+    <ol class="report-501-steps">
+      <li>
+        <div class="report-501-step-copy">
+          <span>Passo 01</span>
+          <h3>Abra o seletor de aplicativos</h3>
+          <p>Entre no NICE CXone e clique no ícone formado por quadradinhos, no canto superior esquerdo. Na área <strong>Dados e Análises</strong>, selecione <strong>Reporting</strong>.</p>
+        </div>
+        <figure class="report-501-figure portrait">
+          <a href="{{ url_for('static', filename='images/report-501-apps.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura do menu de aplicativos em tamanho original">
+            <img src="{{ url_for('static', filename='images/report-501-apps.png') }}" alt="Menu Aplicativos do NICE CXone com a opção Reporting destacada" width="389" height="1021" loading="lazy">
+          </a>
+          <figcaption>Aplicativos → Dados e Análises → Reporting</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="report-501-step-copy">
+          <span>Passo 02</span>
+          <h3>Acesse Download de Dados</h3>
+          <p>No menu lateral de Reporting, expanda <strong>Download de dados de ACD</strong> e clique em <strong>Download de Dados</strong>.</p>
+        </div>
+        <figure class="report-501-figure portrait">
+          <a href="{{ url_for('static', filename='images/report-501-data-download.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura do menu Reporting em tamanho original">
+            <img src="{{ url_for('static', filename='images/report-501-data-download.png') }}" alt="Menu Reporting com Download de dados de ACD e Download de Dados destacados" width="306" height="887" loading="lazy">
+          </a>
+          <figcaption>Reporting → Download de dados de ACD → Download de Dados</figcaption>
+        </figure>
+      </li>
+      <li class="landscape-step">
+        <div class="report-501-step-copy">
+          <span>Passo 03</span>
+          <h3>Selecione o relatório e o período</h3>
+          <p>Na lista, escolha <strong>501 — Custom Data Report</strong>. Em seguida, defina a faixa de datas e, se necessário, os horários de início e fim.</p>
+          <p>Escolha o formato <strong>Comma Separated</strong> para gerar um CSV. Marque <strong>Incluir Nomes de Campo</strong> se quiser receber os cabeçalhos na primeira linha.</p>
+        </div>
+        <figure class="report-501-figure landscape">
+          <a href="{{ url_for('static', filename='images/report-501-selection.png') }}" target="_blank" rel="noopener" aria-label="Abrir captura da seleção do relatório 501 em tamanho original">
+            <img src="{{ url_for('static', filename='images/report-501-selection.png') }}" alt="Tela Download Relatórios e Dados com o relatório 501 Custom Data Report e o botão Baixar" width="1243" height="589" loading="lazy">
+          </a>
+          <figcaption>Selecione 501, configure o período e clique em Baixar.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="report-501-checklist" aria-labelledby="report-checklist">
+    <div>
+      <p class="eyebrow">Antes de investigar um resultado vazio</p>
+      <h2 id="report-checklist">Checklist rápido</h2>
+    </div>
+    <ul>
+      <li><span>01</span>A variável recebeu <code>savetodb(1)</code>?</li>
+      <li><span>02</span>A interação já foi encerrada?</li>
+      <li><span>03</span>O período selecionado inclui a chamada?</li>
+      <li><span>04</span>Você entrou na BU em que o script executou?</li>
+      <li><span>05</span>O login possui permissão de Data Download?</li>
+    </ul>
+  </section>
+
+  <footer class="report-501-source">
+    <span>Referência técnica</span>
+    <p>Consulte também a <a href="https://help.nice-incontact.com/content/reporting/datadownloadreports/reports/customdatareport.htm" target="_blank" rel="noopener">documentação oficial do Custom Data Report <span aria-hidden="true">↗</span></a>.</p>
+  </footer>
+</article>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Buscar{% endblock %}
+{% block description %}Busca unificada em comandos, módulos, guias e referências do FlowBase.{% endblock %}
+{% block content %}
+<article class="search-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural"><a href="{{ url_for('home') }}">FlowBase</a><span>/</span><span>Buscar</span></nav>
+
+  <header class="search-hero">
+    <p class="eyebrow">Busca unificada</p>
+    <h1>Encontre sem se perder.</h1>
+    <p>Pesquise de uma vez em comandos, aulas, actions do Composer, comparações e guias práticos.</p>
+    <form class="search-page-form" action="{{ url_for('search') }}" method="get" role="search">
+      <label for="searchPageInput">O que você precisa encontrar?</label>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <input id="searchPageInput" name="q" type="search" maxlength="120" value="{{ query }}"
+               placeholder="Ex.: DYNAMIC, timeout, upload de áudio, roteamento…" autocomplete="off" autofocus>
+        <button class="primary-button" type="submit">Buscar</button>
+      </div>
+    </form>
+  </header>
+
+  {% if query %}
+  <section class="search-results" aria-labelledby="search-results-title">
+    <header class="search-results-heading">
+      <div><p class="eyebrow">Resultados</p><h2 id="search-results-title">“{{ query }}”</h2></div>
+      <p><strong>{{ results|length }}</strong> {{ 'resultado' if results|length == 1 else 'resultados' }}</p>
+    </header>
+
+    <nav class="search-scopes" aria-label="Filtrar resultados por plataforma">
+      <a href="{{ url_for('search', q=query, escopo='todos') }}" class="{% if scope == 'todos' %}active{% endif %}" {% if scope == 'todos' %}aria-current="page"{% endif %}>Tudo <span>{{ result_counts.todos }}</span></a>
+      <a href="{{ url_for('search', q=query, escopo='nice') }}" class="{% if scope == 'nice' %}active{% endif %}" {% if scope == 'nice' %}aria-current="page"{% endif %}>NICE Studio <span>{{ result_counts.nice }}</span></a>
+      <a href="{{ url_for('search', q=query, escopo='genesys') }}" class="{% if scope == 'genesys' %}active{% endif %}" {% if scope == 'genesys' %}aria-current="page"{% endif %}>Genesys <span>{{ result_counts.genesys }}</span></a>
+    </nav>
+
+    {% if results %}
+    <div class="search-result-list">
+      {% for result in results %}
+      <a class="search-result-card" href="{{ result.url }}">
+        <span class="search-result-mark {{ result.scope }}">{{ 'NS' if result.scope == 'nice' else 'GC' }}</span>
+        <span class="search-result-copy">
+          <span class="search-result-meta">{{ result.kind }} · {{ result.section }}</span>
+          <strong>{{ result.title }}</strong>
+          <small>{{ result.description }}</small>
+        </span>
+        <span class="search-result-arrow" aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="search-empty-state">
+      <span aria-hidden="true">⌕</span>
+      <div><h3>Nenhum conteúdo encontrado.</h3><p>Tente uma palavra mais curta, uma sigla ou o nome de uma action. Exemplos: <a href="{{ url_for('search', q='API') }}">API</a>, <a href="{{ url_for('search', q='MENU') }}">MENU</a> ou <a href="{{ url_for('search', q='trace') }}">trace</a>.</p></div>
+    </div>
+    {% endif %}
+  </section>
+  {% else %}
+  <section class="search-start" aria-labelledby="search-start-title">
+    <header class="search-results-heading"><div><p class="eyebrow">Pontos de partida</p><h2 id="search-start-title">Procure pelo que você está fazendo.</h2></div></header>
+    <div class="search-prompt-grid">
+      <a href="{{ url_for('search', q='API REST') }}"><span>Integrar</span><strong>APIs e dados externos</strong><small>Requests, JSON, status e timeout</small></a>
+      <a href="{{ url_for('search', q='voz menu prompt') }}"><span>Construir</span><strong>Voz, menus e prompts</strong><small>DTMF, áudio, ASR e tratamento</small></a>
+      <a href="{{ url_for('search', q='roteamento fila agente') }}"><span>Rotear</span><strong>Filas e agentes</strong><small>REQAGENT, skills e workflows</small></a>
+      <a href="{{ url_for('search', q='teste trace erro') }}"><span>Diagnosticar</span><strong>Testes e troubleshooting</strong><small>Trace, debugger e recuperação</small></a>
+    </div>
+  </section>
+
+  <div class="local-library-grid">
+    <section class="local-library" aria-labelledby="recent-title">
+      <header><div><p class="eyebrow">Neste navegador</p><h2 id="recent-title">Vistos recentemente</h2></div><button type="button" data-clear-recent hidden>Limpar</button></header>
+      <div class="local-library-list" data-local-list="recent">
+        <p class="local-library-empty">As páginas abertas recentemente aparecerão aqui.</p>
+      </div>
+    </section>
+    <section class="local-library" aria-labelledby="favorites-title">
+      <header><div><p class="eyebrow">Acesso rápido</p><h2 id="favorites-title">Seus favoritos</h2></div></header>
+      <div class="local-library-list" data-local-list="favorites">
+        <p class="local-library-empty">Use a estrela no cabeçalho para salvar páginas importantes.</p>
+      </div>
+    </section>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

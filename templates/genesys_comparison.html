@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Studio × Genesys Composer{% endblock %}
+{% block description %}Comparação didática entre actions do NICE CXone Studio e blocks do Genesys Composer 8.1.5.{% endblock %}
+{% block content %}
+<div class="comparison-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural"><a href="{{ url_for('genesys_home') }}">Genesys Composer</a><span>/</span><span>Studio × Composer</span></nav>
+
+  <header class="comparison-hero">
+    <p class="eyebrow">Ponte de conhecimento</p>
+    <h1>Do Studio<br>para o Composer.</h1>
+    <p>Use o que você já conhece no NICE CXone Studio para reconhecer os blocos e conceitos do Genesys Composer.</p>
+    <div class="comparison-rule"><strong>Regra de ouro</strong><span>Uma action do Studio nem sempre vira um único block. Quando o domínio muda entre <b>Voice</b> e <b>Route</b>, o equivalente também pode mudar.</span></div>
+  </header>
+
+  <section class="first-bridges" aria-labelledby="first-bridges-title">
+    <header><p class="eyebrow">Comece por estes</p><h2 id="first-bridges-title">Seis equivalências para memorizar.</h2></header>
+    <div class="bridge-grid">
+      <div><span>STUDIO</span><strong>PLAY</strong><i>→</i><span>COMPOSER</span><strong>Prompt</strong></div>
+      <div><span>STUDIO</span><strong>MENU</strong><i>→</i><span>COMPOSER</span><strong>Menu</strong></div>
+      <div><span>STUDIO</span><strong>BEGIN</strong><i>→</i><span>COMPOSER</span><strong>Entry</strong></div>
+      <div><span>STUDIO</span><strong>ASSIGN</strong><i>→</i><span>COMPOSER</span><strong>Assign</strong></div>
+      <div><span>STUDIO</span><strong>IF / ELSE</strong><i>→</i><span>COMPOSER</span><strong>Branching</strong></div>
+      <div><span>STUDIO</span><strong>HANGUP</strong><i>→</i><span>COMPOSER</span><strong>Disconnect</strong></div>
+    </div>
+  </section>
+
+  <section class="relation-guide" aria-labelledby="relations-title">
+    <header><p class="eyebrow">Como ler o mapa</p><h2 id="relations-title">Nem toda seta significa a mesma coisa.</h2></header>
+    <div>
+      <article><span class="relation-badge direct">Direta</span><p>Praticamente a mesma responsabilidade.</p></article>
+      <article><span class="relation-badge near">Aproximada</span><p>Mesma intenção, mas com diferenças importantes.</p></article>
+      <article><span class="relation-badge combined">Composta</span><p>É preciso combinar blocos ou escolher pelo domínio.</p></article>
+      <article><span class="relation-badge concept">Conceitual</span><p>O Composer resolve por outro modelo, normalmente eventos ou escopo.</p></article>
+    </div>
+  </section>
+
+  <section class="comparison-catalog" aria-labelledby="catalog-title">
+    <header class="genesys-section-heading"><div><p class="eyebrow">Mapa completo</p><h2 id="catalog-title">Actions e blocks lado a lado.</h2></div><p>Leia primeiro o resumo. Abra um item para entender a diferença e o cuidado principal.</p></header>
+    <div class="comparison-tools">
+      <label class="comparison-search"><span>Buscar comparação</span><input type="search" id="comparisonSearch" placeholder="Ex.: PLAY, API, roteamento..." autocomplete="off"></label>
+      <div class="comparison-filters" aria-label="Filtrar por assunto">
+        <button type="button" class="active" data-comparison-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-comparison-filter="voz" aria-pressed="false">Voz</button>
+        <button type="button" data-comparison-filter="logica" aria-pressed="false">Lógica</button>
+        <button type="button" data-comparison-filter="fluxo" aria-pressed="false">Fluxo</button>
+        <button type="button" data-comparison-filter="dados" aria-pressed="false">Dados</button>
+        <button type="button" data-comparison-filter="integracao" aria-pressed="false">Integrações</button>
+        <button type="button" data-comparison-filter="roteamento" aria-pressed="false">Roteamento</button>
+        <button type="button" data-comparison-filter="eventos" aria-pressed="false">Eventos</button>
+      </div>
+    </div>
+    <p class="comparison-count" aria-live="polite"><strong data-comparison-count>{{ comparisons|length }}</strong> comparações encontradas</p>
+
+    <div class="comparison-list">
+      {% for item in comparisons %}
+      {% set relation_class = {'direta': 'direct', 'aproximada': 'near', 'composta': 'combined', 'conceitual': 'concept'}[item.relation] %}
+      <details class="comparison-item" id="comparacao-{{ loop.index }}" data-comparison-card data-category="{{ item.category }}">
+        <summary>
+          <div class="comparison-name studio-side"><span>STUDIO</span><strong>{{ item.studio }}</strong></div>
+          <div class="relation-arrow"><span class="relation-badge {{ relation_class }}">{{ item.relation }}</span><i>→</i></div>
+          <div class="comparison-name composer-side"><span>COMPOSER</span><strong>{{ item.composer }}</strong></div>
+          <p>{{ item.summary }}</p><b class="expand-symbol" aria-hidden="true">+</b>
+        </summary>
+        <div class="comparison-explanation">
+          <div><span>Pense assim</span><p>{{ item.detail }}</p></div>
+          <div class="comparison-care"><span>Cuidado</span><p>{{ item.careful }}</p></div>
+          <footer><a href="{{ url_for('documentacao', cmd_id=item.studio_id) }}">Abrir {{ item.studio }} no Studio ↗</a><small>{{ item.reference }}</small></footer>
+        </div>
+      </details>
+      {% endfor %}
+      <div class="comparison-empty" hidden data-comparison-empty><strong>Nenhuma comparação encontrada.</strong><span>Tente outro termo ou selecione “Todos”.</span></div>
+    </div>
+  </section>
+
+  <section class="acronym-library" id="siglas">
+    <header class="genesys-section-heading"><div><p class="eyebrow">Siglas em inglês</p><h2>Dicionário rápido.</h2></div><p>O nome completo em inglês aparece primeiro; em seguida, o significado prático em português.</p></header>
+    <div class="acronym-grid">{% for acronym, full_name, meaning in glossary %}<article><strong>{{ acronym }}</strong><div><span>{{ full_name }}</span><p>{{ meaning }}</p></div></article>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

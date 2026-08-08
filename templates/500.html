@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Não foi possível carregar a página{% endblock %}
+{% block content %}
+<div class="empty-state error-state">
+  <span>500</span>
+  <h1>Algo não saiu como esperado.</h1>
+  <p>A página não pôde ser carregada agora. Volte ao início ou use a busca para seguir por outro caminho.</p>
+  <div><a class="primary-button" href="{{ url_for('home') }}">Voltar ao início</a><a class="secondary-button" href="{{ url_for('search') }}">Buscar conteúdo</a></div>
+</div>
+{% endblock %}

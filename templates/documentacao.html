@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ cmd.name }}{% endblock %}
+{% block content %}
+<article class="doc-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural">
+    <a href="{{ url_for('home') }}">Início</a><span>/</span><span>{{ cmd.category }}</span>
+  </nav>
+  <header class="doc-hero">
+    <div class="doc-icon">
+      {% if cmd.icon_is_asset %}<img src="{{ url_for('static', filename='images/' + cmd.icon) }}" alt="" width="58" height="58">
+      {% else %}<span>{{ cmd.icon }}</span>{% endif %}
+    </div>
+    <div><p class="eyebrow">{{ cmd.category }}</p><h1>{{ cmd.name }}</h1><p>{{ cmd.shortDesc }}</p></div>
+  </header>
+
+  <details class="mobile-page-toc">
+    <summary>Neste tópico <span>Acesso rápido</span></summary>
+    <nav aria-label="Sumário do tópico"><a href="#visao-geral">Visão geral</a>{% if cmd.practice_intro or cmd.practice_terms or cmd.practice_flow or cmd.request_parameters %}<a href="#pratica">Como funciona</a>{% endif %}{% if cmd.observations %}<a href="#cuidados">Cuidados</a>{% endif %}{% if cmd.examples %}<a href="#exemplos">Na prática</a>{% endif %}</nav>
+  </details>
+
+  <div class="doc-layout">
+    <div class="doc-body">
+      <section class="doc-section" id="visao-geral">
+        <h2>Entenda o comando</h2>
+        {% if cmd.description %}<p>{{ cmd.description }}</p>{% endif %}
+        {% if cmd.description_tech %}<div class="callout technical"><strong>Descrição técnica</strong><p>{{ cmd.description_tech }}</p></div>{% endif %}
+        {% if cmd.description_didactic %}
+        <div class="callout didactic">
+          <div class="callout-header"><strong>Explicação didática</strong>
+          {% if cmd.audio_available %}<button class="audio-button" type="button" data-audio="docAudio" aria-pressed="false"><span aria-hidden="true">▶</span><span>Ouvir</span></button>{% endif %}</div>
+          <p>{{ cmd.description_didactic }}</p>
+          {% if cmd.audio_available %}<audio id="docAudio" preload="metadata" src="{{ url_for('static', filename='audios/' + cmd.audio) }}"></audio>{% endif %}
+        </div>
+        {% endif %}
+      </section>
+
+      {% if cmd.syntax or cmd.image_available %}
+      <section class="doc-section"><h2>Exemplo</h2>
+        {% if cmd.syntax %}<div class="code-block"><button class="copy-button" type="button" data-copy="syntax-{{ cmd_id }}" aria-label="Copiar sintaxe">Copiar</button><pre id="syntax-{{ cmd_id }}"><code>{{ cmd.syntax }}</code></pre></div>{% endif %}
+        {% if cmd.image_available %}<figure class="example-image"><img src="{{ url_for('static', filename='images/' + cmd.image_example) }}" alt="Exemplo visual de {{ cmd.name }}" loading="lazy"><figcaption>Exemplo no canvas</figcaption></figure>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if cmd.practice_intro or cmd.practice_terms or cmd.practice_flow or cmd.request_parameters %}
+      <section class="doc-section practice-guide" id="pratica">
+        <p class="eyebrow">Antes de escrever código</p>
+        <h2>Entenda a viagem da requisição</h2>
+        {% if cmd.practice_intro %}<p class="practice-intro">{{ cmd.practice_intro }}</p>{% endif %}
+        {% if cmd.practice_flow %}
+        <ol class="request-flow">
+          {% for item in cmd.practice_flow %}
+          <li><span>{{ '%02d'|format(loop.index) }}</span><div><strong>{{ item.title }}</strong><p>{{ item.text }}</p></div></li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+        {% if cmd.practice_terms %}
+        <h3 class="practice-subtitle">Vocabulário sem complicação</h3>
+        <dl class="api-terms">
+          {% for item in cmd.practice_terms %}
+          <div><dt>{{ item.term }}{% if item.meaning %}<small>{{ item.meaning }}</small>{% endif %}</dt><dd>{{ item.text }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+        {% if cmd.request_parameters %}
+        <div class="request-anatomy">
+          <h3>Desmonte esta linha</h3>
+          <code>proxy.MakeRestRequest(urlApi, payload, "JSON", "GET")</code>
+          <ol>
+            {% for item in cmd.request_parameters %}
+            <li><span>{{ item.position }}</span><div><strong><code>{{ item.name }}</code></strong><p>{{ item.text }}</p></div></li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if cmd.observations %}<section class="doc-section" id="cuidados"><h2>Cuidados importantes</h2><ul class="note-list">{% for obs in cmd.observations %}<li>{{ obs }}</li>{% endfor %}</ul></section>{% endif %}
+      {% if cmd.examples %}
+      <section class="doc-section" id="exemplos">
+        <h2>Na prática, linha por linha</h2>
+        {% for ex in cmd.examples %}
+        <div class="example-block">
+          <h3><span>{{ '%02d'|format(loop.index) }}</span>{{ ex.title }}</h3>
+          {% if ex.intro %}<p class="example-intro">{{ ex.intro }}</p>{% endif %}
+          {% if ex.code %}<div class="code-block"><button class="copy-button" type="button" data-copy="ex-{{ cmd_id }}-{{ loop.index }}" aria-label="Copiar exemplo {{ loop.index }}">Copiar</button><pre id="ex-{{ cmd_id }}-{{ loop.index }}"><code>{{ ex.code }}</code></pre></div>{% endif %}
+          {% if ex.steps %}
+          <dl class="code-explanation">
+            {% for step in ex.steps %}
+            <div><dt><code>{{ step.code }}</code></dt><dd>{{ step.text }}</dd></div>
+            {% endfor %}
+          </dl>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+    <aside class="doc-aside" aria-label="Sumário do tópico"><span>Neste tópico</span><a href="#visao-geral">Visão geral</a>{% if cmd.practice_intro or cmd.practice_terms or cmd.practice_flow or cmd.request_parameters %}<a href="#pratica">Como funciona</a>{% endif %}{% if cmd.observations %}<a href="#cuidados">Cuidados</a>{% endif %}{% if cmd.examples %}<a href="#exemplos">Na prática</a>{% endif %}<a href="{{ url_for('home') }}#referencia">Todos os tópicos</a></aside>
+  </div>
+</article>
+{% endblock %}

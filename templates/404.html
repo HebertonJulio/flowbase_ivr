@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Página não encontrada{% endblock %}
+{% block content %}
+<div class="empty-state error-state">
+  <span>404</span>
+  <h1>Página não encontrada</h1>
+  <p>O endereço pode ter mudado ou nunca ter existido. Você pode voltar à visão geral ou procurar o assunto pelo nome.</p>
+  <div><a class="primary-button" href="{{ url_for('genesys_home') if platform == 'genesys' else url_for('home') }}">Voltar ao início</a><a class="secondary-button" href="{{ url_for('search') }}">Buscar conteúdo</a></div>
+</div>
+{% endblock %}

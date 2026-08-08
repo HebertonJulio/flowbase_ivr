@@ -1,0 +1,422 @@
+{% extends "base.html" %}
+{% block title %}Códigos prontos para o NICE Studio{% endblock %}
+{% block description %}Gere snippets flexíveis e copie actions prontas para colar diretamente no canvas do NICE CXone Desktop Studio.{% endblock %}
+{% block content %}
+<article class="generator-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural">
+    <a href="{{ url_for('home') }}">NICE Desktop Studio</a><span>/</span><span>Códigos prontos</span>
+  </nav>
+
+  <header class="generator-hero">
+    <p class="eyebrow">Biblioteca de produtividade</p>
+    <h1>Códigos prontos para o Studio</h1>
+    <p>Escolha um bloco para expandir. Depois, ajuste as variáveis, confira o código e copie a action pronta para o canvas.</p>
+    <div class="generator-meta" aria-label="Recursos da biblioteca">
+      <span><strong>02</strong> geradores</span>
+      <span><strong>Dinâmico</strong> atualização em tempo real</span>
+      <span><strong>2 linhas</strong> COPYCOLA pronto</span>
+    </div>
+  </header>
+
+  <details class="generator-card">
+    <summary class="generator-heading">
+      <div><span>SNIPPET 01</span><h2 id="cpf-cnpj-generator-title">Valida CPF/CNPJ</h2></div>
+      <p>Calcula os dígitos verificadores, rejeita documentos com números repetidos e informa o resultado para o fluxo.</p>
+      <span class="generator-expand" aria-hidden="true"></span>
+    </summary>
+
+    <div class="generator-content">
+    <form class="variable-form" id="cpfCnpjGeneratorForm" novalidate>
+      <label>
+        <span>Variável de entrada</span>
+        <input type="text" id="documentInputVariable" name="documentInputVariable" value="MRES_doc"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-describedby="cpfCnpjVariableHelp documentInputVariableError">
+        <small id="documentInputVariableError" class="field-error"></small>
+      </label>
+      <label>
+        <span>Variável de roteamento</span>
+        <input type="text" id="documentRoutingVariable" name="documentRoutingVariable" value="try_flow"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-describedby="cpfCnpjVariableHelp documentRoutingVariableError">
+        <small id="documentRoutingVariableError" class="field-error"></small>
+      </label>
+      <label>
+        <span>Variável de validação</span>
+        <input type="text" id="documentValidationVariable" name="documentValidationVariable" value="documento_valido"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-describedby="cpfCnpjVariableHelp documentValidationVariableError">
+        <small id="documentValidationVariableError" class="field-error"></small>
+      </label>
+      <label id="documentTypeVariableField">
+        <span>Variável de tipo de documento</span>
+        <input type="text" id="documentTypeVariable" name="documentTypeVariable" value="documento"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-describedby="cpfCnpjVariableHelp documentTypeVariableError">
+        <small id="documentTypeVariableError" class="field-error"></small>
+      </label>
+      <label class="variable-toggle">
+        <input type="checkbox" id="includeDocumentType" name="includeDocumentType" checked>
+        <span><strong>Incluir o tipo do documento</strong><small>Cria as linhas que recebem “cpf” ou “cnpj”.</small></span>
+      </label>
+      <p id="cpfCnpjVariableHelp">Use letras, números e underscore. O nome deve começar com uma letra ou underscore; prefixos como <code>global:</code> também são aceitos.</p>
+    </form>
+
+    <div class="generator-output">
+      <section aria-labelledby="cpf-cnpj-code-preview-title">
+        <div class="output-heading"><span>01</span><div><h3 id="cpf-cnpj-code-preview-title">Visualização do código</h3><p>As quatro variáveis e a opção de tipo são aplicadas em tempo real.</p></div></div>
+        <div class="code-block generator-code-block long-code">
+          <pre><code id="cpfCnpjCodePreview" class="snippet-code">// VALIDAÇÃO DE CPF E CNPJ</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="cpf-cnpj-payload-preview-title">
+        <div class="output-heading"><span>02</span><div><h3 id="cpf-cnpj-payload-preview-title">COPYCOLA para o canvas</h3><p>O código completo é escapado no JSON e mantido em exatamente duas linhas.</p></div></div>
+        <div class="payload-block">
+          <pre id="cpfCnpjPayload"><code id="cpfCnpjPayloadContent">INCONTROL.NET-COPYCUTCOMMAND
+{}</code></pre>
+        </div>
+        <div class="generator-copy-row">
+          <p id="cpfCnpjGeneratorStatus" role="status" aria-live="polite">Preparando a action...</p>
+          <button class="primary-button generator-copy-button" id="copyCpfCnpjPayload" type="button"
+                  data-copy="cpfCnpjPayload" data-copy-exact>Copiar validador para o Studio</button>
+        </div>
+      </section>
+    </div>
+    </div>
+  </details>
+
+  <details class="generator-card">
+    <summary class="generator-heading">
+      <div><span>FLUXO 02</span><h2 id="ivr-case-generator-title">Menu Flexível</h2></div>
+      <p>Escolha entre as saídas nativas do MENU ou uma variável intermediária com CASE, mantendo tentativas, setores e Script Points.</p>
+      <span class="generator-expand" aria-hidden="true"></span>
+    </summary>
+
+    <div class="generator-content">
+      <form class="variable-form ivr-builder-form" id="ivrCaseGeneratorForm" novalidate>
+        <fieldset class="config-section">
+          <legend>
+            <span class="config-number">01</span>
+            <span class="config-title">Estratégia de roteamento<small>Escolha como cada tecla do MENU será conectada ao seu destino.</small></span>
+          </legend>
+          <div class="routing-mode-picker" role="radiogroup" aria-label="Estratégia de roteamento do MENU">
+            <label class="routing-mode-card">
+              <input type="radio" id="ivrRoutingModeDirect" name="ivrRoutingMode" value="direct" checked>
+              <span class="routing-mode-visual">
+                <span class="routing-mode-topline"><strong>Roteamento nativo</strong><em>Mais enxuto</em></span>
+                <b>MENU com DEFAULT e TIMEOUT</b>
+                <small>As teclas 1, 2, 3… seguem direto aos destinos. Default trata rejeição e Timeout trata silêncio.</small>
+                <span class="routing-mode-flow" aria-hidden="true"><i>MENU</i><i>1…9</i><i>DESTINO</i></span>
+              </span>
+            </label>
+            <label class="routing-mode-card">
+              <input type="radio" id="ivrRoutingModeCase" name="ivrRoutingMode" value="case">
+              <span class="routing-mode-visual">
+                <span class="routing-mode-topline"><strong>Roteamento intermediário</strong><em>Clássico</em></span>
+                <b>MENU com SNIPPET e CASE</b>
+                <small>O SNIPPET traduz a escolha para uma variável e o CASE distribui os destinos, incluindo rej e sil.</small>
+                <span class="routing-mode-flow" aria-hidden="true"><i>MENU</i><i>SNIPPET</i><i>CASE</i></span>
+              </span>
+            </label>
+          </div>
+          <p class="routing-mode-note" id="ivrRoutingModeNote" role="status">
+            O COPYCOLA usará Cases, Default e Timeout da própria action MENU.
+          </p>
+        </fieldset>
+
+        <fieldset class="config-section">
+          <legend>
+            <span class="config-number">02</span>
+            <span class="config-title">Variáveis e ambiente<small>Defina a captura, o roteamento e os caminhos globais do fluxo.</small></span>
+          </legend>
+          <div class="config-grid">
+            <label>
+              <span>Variável de captura do MENU</span>
+              <input type="text" id="ivrMenuVariable" name="ivrMenuVariable" value="MRES"
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrMenuVariableError">
+              <small id="ivrMenuVariableError" class="field-error"></small>
+            </label>
+            <label id="ivrRoutingVariableField" hidden>
+              <span>Variável de roteamento do CASE</span>
+              <input type="text" id="ivrRoutingVariable" name="ivrRoutingVariable" value="try_flow"
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrRoutingVariableError">
+              <small id="ivrRoutingVariableError" class="field-error"></small>
+              <small class="field-note">Usada somente na estratégia com SNIPPET + CASE.</small>
+            </label>
+            <label>
+              <span>Valor de global:audiosPath</span>
+              <input type="text" id="ivrAudiosPath" name="ivrAudiosPath" value=""
+                     placeholder="Ex.: ~\Audios\"
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrAudiosPathError">
+              <small id="ivrAudiosPathError" class="field-error"></small>
+            </label>
+            <label>
+              <span>Valor de global:caminho</span>
+              <input type="text" id="ivrScriptsPath" name="ivrScriptsPath" value=""
+                     placeholder="Ex.: ~\Scripts\"
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrScriptsPathError">
+              <small id="ivrScriptsPathError" class="field-error"></small>
+            </label>
+            <label class="compact-field">
+              <span>Ambiente</span>
+              <select id="ivrEnvironment" name="ivrEnvironment">
+                <option value="DEV" selected>DEV</option>
+                <option value="PRD">PRD</option>
+              </select>
+              <small class="field-note">Valor inicial da variável <code>ambiente</code>.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="config-section">
+          <legend>
+            <span class="config-number">03</span>
+            <span class="config-title">Tentativas, silêncio e rejeição<small>Escolha o limite de falhas e onde o tratamento será executado.</small></span>
+          </legend>
+          <div class="config-grid">
+            <label>
+              <span>Finalizar quando tentativas forem maiores que</span>
+              <input type="number" id="ivrAttemptLimit" name="ivrAttemptLimit" value="2"
+                     min="0" max="9" step="1" inputmode="numeric"
+                     aria-describedby="ivrCaseVariableHelp ivrAttemptLimitError">
+              <small id="ivrAttemptLimitError" class="field-error"></small>
+              <small class="field-note">Com valor 2, a terceira falha segue para a mensagem final e o HANGUP.</small>
+            </label>
+            <label>
+              <span>Tratamento de silêncio e rejeição</span>
+              <select id="ivrExceptionMode" name="ivrExceptionMode">
+                <option value="local" selected>No script principal</option>
+                <option value="runsub">Via RUNSUB — gerar 3 COPYCOLAs</option>
+              </select>
+              <small class="field-note">RUNSUB cria o MENU principal e dois subscripts independentes.</small>
+            </label>
+            <label id="ivrRejectionRunsubPathField" hidden>
+              <span>Caminho do subscript REJ</span>
+              <input type="text" id="ivrRejectionRunsubPath" name="ivrRejectionRunsubPath"
+                     value="{global:caminho}Script_REJ" disabled
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrRejectionRunsubPathError">
+              <small id="ivrRejectionRunsubPathError" class="field-error"></small>
+            </label>
+            <label id="ivrSilenceRunsubPathField" hidden>
+              <span>Caminho do subscript SIL</span>
+              <input type="text" id="ivrSilenceRunsubPath" name="ivrSilenceRunsubPath"
+                     value="{global:caminho}Script_SIL" disabled
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrSilenceRunsubPathError">
+              <small id="ivrSilenceRunsubPathError" class="field-error"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="config-section">
+          <legend>
+            <span class="config-number">04</span>
+            <span class="config-title">Marcação de Script Points<small>Adicione rastreabilidade antes de cada destino da URA.</small></span>
+          </legend>
+          <div class="config-grid">
+            <label>
+              <span>Tipo de marcação</span>
+              <select id="ivrScriptPointMode" name="ivrScriptPointMode">
+                <option value="none">Nenhum</option>
+                <option value="snippet" selected>SNIPPET</option>
+                <option value="runsub">RUNSUB</option>
+              </select>
+              <small class="field-note">Quando ativo, cria um SP numerado para cada opção.</small>
+            </label>
+            <label id="ivrRunsubPathField" hidden>
+              <span>Caminho do RUNSUB de Script Point</span>
+              <input type="text" id="ivrRunsubPath" name="ivrRunsubPath"
+                     value="{global:caminho}MarkScriptPoint" disabled
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrCaseVariableHelp ivrRunsubPathError">
+              <small id="ivrRunsubPathError" class="field-error"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="config-section email-config-section" id="ivrEmailConfigSection">
+          <legend>
+            <span class="config-number">05</span>
+            <span class="config-title">Envio dos Script Points<small>Opcionalmente, envie a trilha acumulada quando a interação for liberada.</small></span>
+          </legend>
+          <label class="variable-toggle email-option-toggle">
+            <input type="checkbox" id="ivrSendSpEmail" name="ivrSendSpEmail">
+            <span><strong>Você quer enviar os SP via EMAIL?</strong><small>Adiciona ONRELEASE → EMAIL abaixo do fluxo principal.</small></span>
+          </label>
+          <div class="config-grid email-config-grid" id="ivrEmailConfigFields" hidden>
+            <label>
+              <span>Nome do remetente</span>
+              <input type="text" id="ivrEmailSenderName" name="ivrEmailSenderName"
+                     value="" placeholder="Ex.: Operação URA"
+                     autocomplete="name" spellcheck="false"
+                     aria-describedby="ivrEmailSenderNameError">
+              <small id="ivrEmailSenderNameError" class="field-error"></small>
+            </label>
+            <label>
+              <span>Endereço do remetente</span>
+              <span class="fixed-domain-input">
+                <input type="text" id="ivrEmailSenderUser" name="ivrEmailSenderUser"
+                       value="" placeholder="nome.sobrenome"
+                       autocomplete="off" autocapitalize="off" spellcheck="false"
+                       aria-describedby="ivrEmailSenderUserError">
+                <b>@niceincontact.com</b>
+              </span>
+              <small id="ivrEmailSenderUserError" class="field-error"></small>
+            </label>
+            <label>
+              <span>Destinatário</span>
+              <input type="email" id="ivrEmailRecipient" name="ivrEmailRecipient"
+                     value="" placeholder="destinatario@empresa.com"
+                     autocomplete="email" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrEmailRecipientError">
+              <small id="ivrEmailRecipientError" class="field-error"></small>
+            </label>
+            <label>
+              <span>CC <small>(opcional)</small></span>
+              <input type="text" id="ivrEmailCc" name="ivrEmailCc"
+                     value="" placeholder="copia@empresa.com"
+                     autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-describedby="ivrEmailCcError">
+              <small id="ivrEmailCcError" class="field-error"></small>
+            </label>
+            <label>
+              <span>Assunto</span>
+              <input type="text" id="ivrEmailSubject" name="ivrEmailSubject"
+                     value="Script Points" maxlength="200"
+                     autocomplete="off" spellcheck="true"
+                     aria-describedby="ivrEmailSubjectError">
+              <small id="ivrEmailSubjectError" class="field-error"></small>
+            </label>
+            <label>
+              <span>Corpo do EMAIL</span>
+              <input type="text"
+                     value="Horário da chamada: {inicioChamadaFormatada} | Script Points: {lista_sp}"
+                     readonly aria-readonly="true">
+              <small class="field-note">O COPYCOLA enviará o início formatado como <code>dd/MM/yyyy HH:mm:ss</code> e o conteúdo acumulado em <code>global:lista_sp</code>.</small>
+            </label>
+          </div>
+          <p class="email-config-note" id="ivrEmailConfigNote" hidden>
+            MailServer: <code>Automatic</code> · ErrorMsgVar: <code>ERRMSG</code>
+          </p>
+        </fieldset>
+
+        <fieldset class="config-section sector-editor">
+          <legend>
+            <span class="config-number">06</span>
+            <span class="config-title">Opções e destinos da URA<small>Organize as escolhas na ordem em que serão anunciadas no MENU.</small></span>
+          </legend>
+          <div class="sector-toolbar">
+            <p id="ivrSectorRoutingHint">Cada linha vira uma saída numerada do próprio MENU.</p>
+            <span id="ivrSectorCount" aria-live="polite">5 opções</span>
+          </div>
+          <div class="sector-list" id="ivrSectorList">
+            <div class="sector-row" data-sector-row>
+              <label><span>Opção 1</span><input type="text" value="vendas" data-sector-name autocomplete="off" spellcheck="false"></label>
+              <label><span>Tool de destino</span><select data-sector-destination><option value="play" selected>PLAY</option><option value="reqagent">REQAGENT</option><option value="runscript">RUNSCRIPT</option><option value="runsub">RUNSUB</option></select></label>
+              <button type="button" class="sector-remove" data-remove-sector aria-label="Remover opção vendas">× Remover</button>
+              <label class="sector-path-field" data-sector-path-field hidden><span>Caminho do script</span><input type="text" value="{global:caminho}Script_vendas" data-sector-path disabled autocomplete="off" autocapitalize="off" spellcheck="false"><small class="field-error" data-sector-path-error></small></label>
+              <small class="field-error" data-sector-error></small>
+            </div>
+            <div class="sector-row" data-sector-row>
+              <label><span>Opção 2</span><input type="text" value="suporte" data-sector-name autocomplete="off" spellcheck="false"></label>
+              <label><span>Tool de destino</span><select data-sector-destination><option value="play" selected>PLAY</option><option value="reqagent">REQAGENT</option><option value="runscript">RUNSCRIPT</option><option value="runsub">RUNSUB</option></select></label>
+              <button type="button" class="sector-remove" data-remove-sector aria-label="Remover opção suporte">× Remover</button>
+              <label class="sector-path-field" data-sector-path-field hidden><span>Caminho do script</span><input type="text" value="{global:caminho}Script_suporte" data-sector-path disabled autocomplete="off" autocapitalize="off" spellcheck="false"><small class="field-error" data-sector-path-error></small></label>
+              <small class="field-error" data-sector-error></small>
+            </div>
+            <div class="sector-row" data-sector-row>
+              <label><span>Opção 3</span><input type="text" value="administração" data-sector-name autocomplete="off" spellcheck="false"></label>
+              <label><span>Tool de destino</span><select data-sector-destination><option value="play" selected>PLAY</option><option value="reqagent">REQAGENT</option><option value="runscript">RUNSCRIPT</option><option value="runsub">RUNSUB</option></select></label>
+              <button type="button" class="sector-remove" data-remove-sector aria-label="Remover opção administração">× Remover</button>
+              <label class="sector-path-field" data-sector-path-field hidden><span>Caminho do script</span><input type="text" value="{global:caminho}Script_administração" data-sector-path disabled autocomplete="off" autocapitalize="off" spellcheck="false"><small class="field-error" data-sector-path-error></small></label>
+              <small class="field-error" data-sector-error></small>
+            </div>
+            <div class="sector-row" data-sector-row>
+              <label><span>Opção 4</span><input type="text" value="ti" data-sector-name autocomplete="off" spellcheck="false"></label>
+              <label><span>Tool de destino</span><select data-sector-destination><option value="play" selected>PLAY</option><option value="reqagent">REQAGENT</option><option value="runscript">RUNSCRIPT</option><option value="runsub">RUNSUB</option></select></label>
+              <button type="button" class="sector-remove" data-remove-sector aria-label="Remover opção ti">× Remover</button>
+              <label class="sector-path-field" data-sector-path-field hidden><span>Caminho do script</span><input type="text" value="{global:caminho}Script_ti" data-sector-path disabled autocomplete="off" autocapitalize="off" spellcheck="false"><small class="field-error" data-sector-path-error></small></label>
+              <small class="field-error" data-sector-error></small>
+            </div>
+            <div class="sector-row" data-sector-row>
+              <label><span>Opção 5</span><input type="text" value="ath" data-sector-name autocomplete="off" spellcheck="false"></label>
+              <label><span>Tool de destino</span><select data-sector-destination><option value="play">PLAY</option><option value="reqagent" selected>REQAGENT</option><option value="runscript">RUNSCRIPT</option><option value="runsub">RUNSUB</option></select></label>
+              <button type="button" class="sector-remove" data-remove-sector aria-label="Remover opção ath">× Remover</button>
+              <label class="sector-path-field" data-sector-path-field hidden><span>Caminho do script</span><input type="text" value="{global:caminho}Script_ath" data-sector-path disabled autocomplete="off" autocapitalize="off" spellcheck="false"><small class="field-error" data-sector-path-error></small></label>
+              <small class="field-error" data-sector-error></small>
+            </div>
+          </div>
+          <button type="button" class="secondary-button sector-add" id="addIvrSector">+ Adicionar opção</button>
+        </fieldset>
+
+        <p id="ivrCaseVariableHelp" class="generator-form-help"><strong>Dica:</strong> você pode manter de 1 a 9 opções. Para RUNSCRIPT e RUNSUB, informe um caminho direto ou interpolado, como <code>{global:caminho}Script_vendas</code>.</p>
+      </form>
+
+      <div class="generator-output">
+        <section aria-labelledby="ivr-case-code-preview-title">
+          <div class="output-heading"><span>01</span><div><h3 id="ivr-case-code-preview-title">Visualização da lógica</h3><p id="ivrLogicPreviewDescription">Mostra as opções, o Default e o Timeout conectados diretamente pelo MENU.</p></div></div>
+          <div class="code-block generator-code-block long-code">
+            <pre><code id="ivrCaseCodePreview" class="snippet-code">// Preparando o fluxo...</code></pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="ivr-case-payload-preview-title">
+          <div class="output-heading"><span>02</span><div><h3 id="ivr-case-payload-preview-title">COPYCOLA do fluxo principal</h3><p>Todas as actions e conexões são entregues em exatamente duas linhas.</p></div></div>
+          <div class="payload-block">
+            <pre id="ivrCasePayload"><code id="ivrCasePayloadContent">INCONTROL.NET-COPYCUTCOMMAND
+{}</code></pre>
+          </div>
+          <div class="generator-copy-row">
+            <p id="ivrCaseGeneratorStatus" role="status" aria-live="polite">Preparando o mini-script...</p>
+            <button class="primary-button generator-copy-button" id="copyIvrCasePayload" type="button"
+                    data-copy="ivrCasePayload" data-copy-exact>Copiar MENU principal</button>
+          </div>
+        </section>
+
+        <div class="subscript-payloads" id="ivrSubscriptPayloads" hidden>
+          <section aria-labelledby="ivr-rejection-subscript-title">
+            <div class="output-heading"><span>03</span><div><h3 id="ivr-rejection-subscript-title">COPYCOLA do subscript REJ</h3><p>Cole este conteúdo no canvas do arquivo configurado para rejeição.</p></div></div>
+            <div class="payload-block">
+              <pre id="ivrRejectionPayload"><code id="ivrRejectionPayloadContent">INCONTROL.NET-COPYCUTCOMMAND
+{}</code></pre>
+            </div>
+            <div class="generator-copy-row">
+              <p>Valida <code>global:tentativas_rej</code>, retorna ou encerra a chamada.</p>
+              <button class="primary-button generator-copy-button" id="copyIvrRejectionPayload" type="button"
+                      data-copy="ivrRejectionPayload" data-copy-exact>Copiar subscript REJ</button>
+            </div>
+          </section>
+
+          <section aria-labelledby="ivr-silence-subscript-title">
+            <div class="output-heading"><span>04</span><div><h3 id="ivr-silence-subscript-title">COPYCOLA do subscript SIL</h3><p>Cole este conteúdo no canvas do arquivo configurado para silêncio.</p></div></div>
+            <div class="payload-block">
+              <pre id="ivrSilencePayload"><code id="ivrSilencePayloadContent">INCONTROL.NET-COPYCUTCOMMAND
+{}</code></pre>
+            </div>
+            <div class="generator-copy-row">
+              <p>Valida <code>global:tentativas_sil</code>, retorna ou encerra a chamada.</p>
+              <button class="primary-button generator-copy-button" id="copyIvrSilencePayload" type="button"
+                      data-copy="ivrSilencePayload" data-copy-exact>Copiar subscript SIL</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <aside class="paste-guide" aria-label="Como usar o COPYCOLA">
+    <span>Como usar</span>
+    <ol>
+      <li>Defina as variáveis.</li>
+      <li>Clique em “Copiar action para o Studio”.</li>
+      <li>Abra o canvas e pressione <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+    </ol>
+  </aside>
+</article>
+{% endblock %}

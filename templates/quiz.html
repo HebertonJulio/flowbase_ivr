@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Quiz Snippet{% endblock %}
+{% macro question(number, title, options, snippet='') %}
+<fieldset class="quiz-card" data-question="q{{ number }}">
+  <legend><span>{{ '%02d'|format(number) }}</span>{{ title }}</legend>
+  {% if snippet %}<pre><code>{{ snippet }}</code></pre>{% endif %}
+  <div class="quiz-options">
+    {% for value, content in options %}<label><input type="radio" name="q{{ number }}" value="{{ value }}"><span class="option-letter">{{ value }}</span><code>{{ content }}</code></label>{% endfor %}
+  </div>
+  <p class="quiz-feedback" id="feedback-q{{ number }}" role="status"></p>
+</fieldset>
+{% endmacro %}
+{% block content %}
+<div class="quiz-page">
+  <nav class="breadcrumb" aria-label="Navegação estrutural"><a href="{{ url_for('home') }}">NICE Desktop Studio</a><span>/</span><span>Quiz do Snippet</span></nav>
+  <header class="page-intro compact"><p class="eyebrow">Prática guiada · 8 questões</p><h1>Quiz do Snippet</h1><p>Teste seus conhecimentos sobre sintaxe e comportamento no NICE CXone Studio.</p></header>
+  <form id="quizForm" novalidate>
+    {{ question(1, 'Como acessar o nome dentro deste objeto DYNAMIC?', [('A', 'TRACE "cliente[nome]"'), ('B', 'TRACE "{cliente.nome}"'), ('C', 'TRACE "{cliente->nome}"')], 'DYNAMIC cliente FROM \'{"nome":"Lebron","idade":41}\'') }}
+    {{ question(2, 'Qual é a forma nativa de percorrer uma lista delimitada por pipe?', [('A', 'FOREACH item IN lista { TRACE "{item}" }'), ('B', 'FOR item IN lista.count() { TRACE "{item}" }'), ('C', 'WHILE lista.next() != "" { TRACE "{lista}" }')], 'ASSIGN lista = "Notebook|Mouse|Teclado"') }}
+    {{ question(3, 'Qual FUNCTION respeita a regra do RETURN?', [('A', 'FUNCTION Somar(a, b) { ASSIGN total = a + b  RETURN total }'), ('B', 'FUNCTION Somar(a, b) { RETURN a + b  TRACE "Finalizada" }'), ('C', 'FUNCTION Somar(a, b) { RETURN a, b, total }')]) }}
+    {{ question(4, 'Qual é a sintaxe nativa correta para SWITCH?', [('A', 'SWITCH opcao_ura { CASE 1 { ASSIGN fila = "Vendas" } DEFAULT { ASSIGN fila = "Suporte" } }'), ('B', 'switch(opcao_ura) { case 1: fila = "Vendas"; break; }'), ('C', 'SWITCH { IF opcao_ura == 1 THEN fila = "Vendas" }')]) }}
+    {{ question(5, 'Qual valor datepart(\'dow\') retorna?', [('A', 'O nome do dia da semana em texto.'), ('B', 'Um número inteiro representando o dia da semana.'), ('C', 'A quantidade de semanas desde o início do ano.')], 'ASSIGN dataSemana = "{data.datepart(\'dow\')}"') }}
+    {{ question(6, 'Como converter uma string separada por vírgulas para uma lista?', [('A', 'ASSIGN lista = emails.split(",")'), ('B', 'ASSIGN lista = toArray(emails, ",")'), ('C', 'ASSIGN lista = JSON.parse(emails)')], 'ASSIGN emails = "joao@teste.com,maria@teste.com"') }}
+    {{ question(7, 'Como validar diretamente que uma variável não está vazia?', [('A', 'IF ISNULL(cpf) == FALSE'), ('B', 'IF cpf != ""'), ('C', 'IF cpf !== undefined')]) }}
+    {{ question(8, 'Como sinalizar uma variável global para persistência no subscript?', [('A', 'savetodb(global:cpf, 1)'), ('B', 'global:cpf.savetodb(1)'), ('C', 'GLOBAL cpf  cpf.savetodb(1)')]) }}
+    <div class="quiz-actions"><p id="quizProgress">Responda às 8 questões.</p><button class="primary-button" type="submit">Corrigir respostas</button></div>
+  </form>
+  <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+</div>
+{% endblock %}
